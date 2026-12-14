@@ -1030,7 +1030,7 @@ namespace Runner.Server.Azure.Devops {
                     }
                     } catch (Exception ex)
                     {
-                        templateContext.TraceWriter.Error("{0}", $"Error processing template {template} : {ex.StackTrace}");
+                        templateContext.TraceWriter.Error("{0}", $"Error processing template {template} : {ex.Message} {ex.StackTrace}");
                     }
                 }
             }
