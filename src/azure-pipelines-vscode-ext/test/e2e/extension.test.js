@@ -67,4 +67,18 @@ suite('Extension Test Suite', () => {
       fs.unlinkSync(yamlFilePath);
     }
   }).timeout(10000);
+
+  // https://github.com/ChristopherHX/runner.server/issues/660
+  test('Builtin prototypes are not polluted with enumerable properties', () => {
+    for (const type of [Object, Array, ArrayBuffer, DataView, Function, Uint8Array]) {
+      const proto = type.prototype;
+      const enumerableSymbols = Object.getOwnPropertySymbols(proto).filter(sym => Object.prototype.propertyIsEnumerable.call(proto, sym));
+      assert.deepStrictEqual(enumerableSymbols.map(sym => sym.toString()), [], `${type.name}.prototype has enumerable symbol properties`);
+    }
+    const inherited = [];
+    for (const key in {}) {
+      inherited.push(key);
+    }
+    assert.deepStrictEqual(inherited, [], 'Object.prototype has enumerable properties');
+  });
 });
